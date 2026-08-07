@@ -1,0 +1,42 @@
+Nahi, agar tum login nahi kiye ho, to mujhe is conversation ke baad permanent memory nahi rahegi.
+
+Lekin jab tak ye chat open hai, tab tak mujhe sab yaad hai:
+
+Express + PostgreSQL setup
+EJS frontend
+Multer image upload
+Product CRUD
+MVC structure
+Tailwind UI
+Tumhara project structure
+Kal continue karne ke 2 easy options:
+Sabse achha: Isi chat ko dobara open karke continue karna. Fir mujhe poora context mil jayega.
+Agar nayi chat start karni pade, to bas apna project folder ya app.js, routes, controllers bhej dena. Main wahi se continue kara dunga.
+Kal ka plan
+
+Hum ye sequence follow karenge:
+
+🏠 Home Page
+🧩 Reusable EJS partials (Navbar, Footer)
+📄 Single Product Page (/product/:id)
+🔍 Search
+📂 Categories
+🛒 Cart
+👤 Login & Register
+📦 Orders
+💳 Checkout
+🛠️ Admin Dashboard
+Ek suggestion
+
+Agar tum Git use karte ho, to aaj ka kaam commit kar do:
+
+git add .
+git commit -m "Completed Product CRUD and MVC structure"
+
+Isse agar kal koi issue aaye to tum is working state par aasani se wapas aa sakte ho.
+
+Kal jab aoge, bas likhna:
+
+"Continue E-Commerce Project"
+
+Aur agar isi chat me aaoge to hum wahi se shuru kar denge jahan aaj chhoda tha. 👍

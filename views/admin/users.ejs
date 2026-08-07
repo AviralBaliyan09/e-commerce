@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Admin Users</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-gray-100">
+
+
+<div class="max-w-6xl mx-auto mt-10">
+
+
+<h1 class="text-3xl font-bold mb-6">
+Manage Users
+</h1>
+
+
+
+<table class="w-full bg-white shadow rounded">
+
+
+<thead class="bg-black text-white">
+
+<tr>
+
+<th class="p-3">
+ID
+</th>
+
+<th class="p-3">
+Name
+</th>
+
+<th class="p-3">
+Email
+</th>
+
+<th class="p-3">
+Role
+</th>
+
+<th class="p-3">
+Actions
+</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody>
+
+
+<% users.forEach(user=>{ %>
+
+
+<tr class="border-b">
+
+
+<td class="p-3">
+<%= user.id %>
+</td>
+
+
+<td class="p-3">
+<%= user.name %>
+</td>
+
+
+<td class="p-3">
+<%= user.email %>
+</td>
+
+
+
+<td class="p-3">
+
+<%= user.role %>
+
+</td>
+
+
+
+<td class="p-3">
+
+
+<form 
+action="/admin/users/<%= user.id %>/role"
+method="POST"
+class="inline">
+
+
+<input 
+type="hidden"
+name="role"
+value="<%= user.role==="admin" ? "customer":"admin" %>"
+>
+
+
+<button
+class="bg-blue-600 text-white px-3 py-1 rounded">
+
+
+Make 
+<%= user.role==="admin" ? "Customer":"Admin" %>
+
+
+</button>
+
+
+</form>
+
+
+
+
+
+<form
+action="/admin/users/<%= user.id %>/delete"
+method="POST"
+class="inline">
+
+
+<button
+class="bg-red-600 text-white px-3 py-1 rounded">
+
+
+Delete
+
+
+</button>
+
+
+</form>
+
+
+
+</td>
+
+
+</tr>
+
+
+<% }) %>
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta 
+name="viewport" 
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>MagicKart - Premium Shopping</title>
+
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+
+<style>
+
+
+body{
+    font-family: Inter, sans-serif;
+}
+
+
+/* Floating animation */
+
+.float{
+
+animation: floating 5s ease-in-out infinite;
+
+}
+
+
+@keyframes floating{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-25px);
+}
+
+}
+
+
+
+/* Glow animation */
+
+
+.glow{
+
+animation: glow 3s infinite alternate;
+
+}
+
+
+@keyframes glow{
+
+from{
+box-shadow:0 0 20px #2563eb;
+}
+
+to{
+box-shadow:0 0 50px #9333ea;
+}
+
+}
+
+
+
+/* Fade */
+
+
+.fade{
+
+animation:fade 1.5s ease;
+
+}
+
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(40px);
+
+}
+
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body class="bg-slate-950 text-white">
+
+
+
+
+
+<!-- NAVBAR -->
+
+
+<nav class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-xl border-b border-white/10">
+
+
+<div class="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
+
+
+<h1 class="text-3xl font-black">
+
+🛒 MagicKart
+
+</h1>
+
+
+
+<div class="flex gap-4">
+
+
+<a href="/login"
+
+class="
+px-6 py-3
+rounded-xl
+border
+border-white/30
+hover:bg-white
+hover:text-black
+transition">
+
+Login
+
+</a>
+
+
+
+<a href="/register"
+
+class="
+px-6 py-3
+rounded-xl
+bg-blue-600
+hover:bg-blue-700
+transition
+shadow-xl">
+
+Sign Up
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+
+
+<!-- HERO -->
+
+
+
+<section
+
+class="
+min-h-screen
+flex
+items-center
+pt-28
+relative
+overflow-hidden
+bg-cover
+bg-center
+"
+
+style="
+
+background-image:
+linear-gradient(
+rgba(2,6,23,0.45),
+rgba(2,6,23,0.65)
+),
+url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d');
+
+"
+
+>
+
+
+
+
+<!-- Animated Background -->
+
+
+<div class="
+absolute
+top-20
+left-20
+w-80
+h-80
+bg-blue-500/30
+rounded-full
+blur-3xl
+animate-pulse">
+
+</div>
+
+
+
+<div class="
+absolute
+bottom-20
+right-20
+w-96
+h-96
+bg-purple-500/30
+rounded-full
+blur-3xl
+animate-pulse">
+
+</div>
+
+
+
+
+
+
+<div class="
+relative
+max-w-7xl
+mx-auto
+px-8
+grid
+lg:grid-cols-2
+gap-16
+items-center
+">
+
+
+
+
+
+<!-- TEXT -->
+
+
+<div class="fade">
+
+
+
+<span class="
+inline-block
+bg-white/10
+backdrop-blur
+border
+border-white/20
+px-5
+py-2
+rounded-full
+mb-6">
+
+🔥 India's Fast Growing Shopping Platform
+
+</span>
+
+
+
+
+
+<h1 class="
+text-6xl
+lg:text-7xl
+font-black
+leading-tight">
+
+
+Shop Smarter.
+
+
+<br>
+
+
+<span class="
+text-transparent
+bg-clip-text
+bg-gradient-to-r
+from-blue-400
+to-purple-500">
+
+Live Better
+
+</span>
+
+
+</h1>
+
+
+
+
+
+<p class="
+mt-8
+text-xl
+text-gray-200
+max-w-xl">
+
+
+Discover premium products,
+exclusive deals, secure payments
+and lightning-fast delivery.
+
+
+</p>
+
+
+
+
+
+
+<div class="mt-10 flex gap-5">
+
+
+<a href="/register"
+
+class="
+px-10
+py-4
+rounded-2xl
+bg-blue-600
+hover:bg-blue-700
+hover:scale-110
+transition
+font-bold
+shadow-xl">
+
+Start Shopping 🚀
+
+</a>
+
+
+
+
+<a href="/login"
+
+class="
+px-10
+py-4
+rounded-2xl
+border
+border-white/40
+hover:bg-white
+hover:text-black
+transition
+font-bold">
+
+Explore
+
+</a>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="
+mt-12
+flex
+gap-10">
+
+
+<div>
+
+<h2 class="text-4xl font-black">
+
+50K+
+
+</h2>
+
+<p class="text-gray-300">
+
+Customers
+
+</p>
+
+
+</div>
+
+
+
+
+<div>
+
+<h2 class="text-4xl font-black">
+
+10K+
+
+</h2>
+
+<p class="text-gray-300">
+
+Products
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div>
+
+<h2 class="text-4xl font-black">
+
+24/7
+
+</h2>
+
+<p class="text-gray-300">
+
+Support
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- IMAGE -->
+
+
+<div class="relative float">
+
+
+
+<div class="
+bg-white/10
+backdrop-blur-xl
+border
+border-white/20
+rounded-3xl
+p-5
+shadow-2xl
+glow">
+
+
+<img
+
+src="
+https://images.unsplash.com/photo-1523275335684-37898b6baf30
+"
+
+class="
+rounded-3xl
+w-full
+h-[450px]
+object-cover
+">
+
+
+</div>
+
+
+
+
+
+<div class="
+absolute
+-bottom-10
+-left-10
+bg-white
+text-black
+rounded-2xl
+p-6
+shadow-xl">
+
+
+<h3 class="font-black text-xl">
+
+🔥 Trending
+
+</h3>
+
+
+<p>
+
+Smart Watches
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="
+absolute
+-top-10
+-right-10
+bg-blue-600
+rounded-2xl
+px-6
+py-5
+rotate-6
+shadow-xl">
+
+
+<h2 class="text-3xl font-black">
+
+50%
+
+</h2>
+
+
+<p>
+
+OFF
+
+</p>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- CATEGORIES -->
+
+
+<section class="bg-white text-black py-20">
+
+
+<div class="max-w-7xl mx-auto px-8">
+
+
+<h2 class="
+text-5xl
+font-black
+text-center
+mb-14">
+
+Shop By Category
+
+</h2>
+
+
+
+
+<div class="
+grid
+md:grid-cols-4
+gap-8">
+
+
+<div class="
+rounded-3xl
+overflow-hidden
+shadow-xl
+hover:scale-105
+transition">
+
+
+<img
+
+src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f"
+
+class="h-52 w-full object-cover">
+
+
+<h3 class="p-5 text-xl font-bold">
+
+Electronics
+
+</h3>
+
+
+</div>
+
+
+
+
+
+<div class="
+rounded-3xl
+overflow-hidden
+shadow-xl
+hover:scale-105
+transition">
+
+
+<img
+
+src="https://images.unsplash.com/photo-1483985988355-763728e1935b"
+
+class="h-52 w-full object-cover">
+
+
+<h3 class="p-5 text-xl font-bold">
+
+Fashion
+
+</h3>
+
+
+</div>
+
+
+
+
+
+<div class="
+rounded-3xl
+overflow-hidden
+shadow-xl
+hover:scale-105
+transition">
+
+
+<img
+
+src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
+
+class="h-52 w-full object-cover">
+
+
+<h3 class="p-5 text-xl font-bold">
+
+Lifestyle
+
+</h3>
+
+
+</div>
+
+
+
+
+
+<div class="
+rounded-3xl
+overflow-hidden
+shadow-xl
+hover:scale-105
+transition">
+
+
+<img
+
+src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+
+class="h-52 w-full object-cover">
+
+
+<h3 class="p-5 text-xl font-bold">
+
+Accessories
+
+</h3>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- FEATURES -->
+
+
+<section class="py-20 bg-slate-100 text-black">
+
+
+<div class="max-w-7xl mx-auto px-8">
+
+
+<div class="grid md:grid-cols-3 gap-8">
+
+
+
+<div class="bg-white rounded-3xl p-8 shadow-xl">
+
+<h2 class="text-3xl">
+
+🚚
+
+</h2>
+
+<h3 class="text-2xl font-bold mt-4">
+
+Fast Delivery
+
+</h3>
+
+<p class="text-gray-600 mt-3">
+
+Quick and safe doorstep delivery.
+
+</p>
+
+</div>
+
+
+
+
+
+<div class="bg-white rounded-3xl p-8 shadow-xl">
+
+<h2 class="text-3xl">
+
+🔒
+
+</h2>
+
+<h3 class="text-2xl font-bold mt-4">
+
+Secure Payment
+
+</h3>
+
+<p class="text-gray-600 mt-3">
+
+Protected transactions.
+
+</p>
+
+</div>
+
+
+
+
+
+<div class="bg-white rounded-3xl p-8 shadow-xl">
+
+<h2 class="text-3xl">
+
+⭐
+
+</h2>
+
+<h3 class="text-2xl font-bold mt-4">
+
+Premium Quality
+
+</h3>
+
+<p class="text-gray-600 mt-3">
+
+Verified products only.
+
+</p>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- NEWSLETTER -->
+
+
+<section class="py-20 bg-blue-600">
+
+
+<div class="text-center">
+
+
+<h2 class="text-5xl font-black">
+
+Join MagicKart Today
+
+</h2>
+
+
+<p class="mt-5 text-xl">
+
+Get exclusive offers directly.
+
+</p>
+
+
+<div class="mt-8">
+
+
+<a href="/register"
+
+class="
+bg-white
+text-blue-600
+px-10
+py-4
+rounded-2xl
+font-bold
+hover:scale-110
+transition">
+
+Create Account
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<footer class="bg-black py-8 text-center text-gray-400">
+
+
+© 2026 MagicKart. All Rights Reserved.
+
+
+</footer>
+
+
+
+
+</body>
+
+
+
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta 
+        name="viewport" 
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Cart | MagicKart</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+
+<body class="bg-gradient-to-br from-slate-100 via-gray-100 to-slate-200 min-h-screen">
+
+
+
+<!-- Navbar -->
+
+<nav class="bg-gradient-to-r from-black via-gray-900 to-slate-900 text-white shadow-xl">
+
+
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+
+        <a 
+            href="/products"
+            class="text-3xl font-extrabold tracking-wide"
+        >
+
+            MagicKart
+
+        </a>
+
+
+
+
+        <div class="flex items-center gap-5">
+
+
+            <div class="hidden md:block text-gray-300">
+
+                Welcome,
+
+                <span class="text-white font-bold">
+
+                    <%= user.name %>
+
+                </span>
+
+            </div>
+
+
+
+
+            <a
+                href="/products"
+                class="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-xl transition shadow-lg"
+            >
+
+                Shop More
+
+            </a>
+
+
+
+
+            <a
+                href="/logout"
+                class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-xl transition shadow-lg"
+            >
+
+                Logout
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</nav>
+
+
+
+
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+
+
+<!-- Flash Messages -->
+
+<%- include("partials/messages") %>
+
+
+
+
+<h1 class="text-4xl font-black text-gray-800 mb-10">
+
+    🛒 My Shopping Cart
+
+</h1>
+
+
+
+
+
+
+<% if(cart.length === 0){ %>
+
+
+
+<div class="bg-white rounded-3xl shadow-xl p-12 text-center">
+
+
+    <div class="text-7xl mb-5">
+
+        🛍️
+
+    </div>
+
+
+
+    <h2 class="text-3xl font-bold text-gray-700">
+
+        Your cart is empty
+
+    </h2>
+
+
+
+    <p class="text-gray-500 mt-3">
+
+        Looks like you haven't added anything yet.
+
+    </p>
+
+
+
+
+    <a
+
+        href="/products"
+
+        class="inline-block mt-8 bg-black text-white px-8 py-3 rounded-xl hover:bg-gray-800 transition"
+
+    >
+
+        Start Shopping
+
+    </a>
+
+
+
+</div>
+
+
+
+<% } else { %>
+
+
+
+
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+
+
+
+
+<!-- Cart Items -->
+
+<div class="lg:col-span-2 space-y-6">
+
+
+
+
+
+<% let total = 0; %>
+
+
+
+
+<% cart.forEach(item=>{ %>
+
+
+
+<% total += Number(item.product.price) * item.quantity; %>
+
+
+
+
+
+<div class="bg-white rounded-3xl shadow-lg p-6 flex flex-col md:flex-row gap-6 hover:shadow-2xl transition">
+
+
+
+
+
+<img
+
+src="<%= item.product.image_url ? '/images/'+item.product.image_url : 'https://via.placeholder.com/300' %>"
+
+class="w-full md:w-40 h-40 object-cover rounded-2xl"
+
+alt="<%= item.product.name %>"
+
+/>
+
+
+
+
+
+<div class="flex-1">
+
+
+
+<h2 class="text-2xl font-bold text-gray-800">
+
+<%= item.product.name %>
+
+</h2>
+
+
+
+<p class="text-gray-500 mt-2">
+
+<%= item.product.description %>
+
+</p>
+
+
+
+
+<div class="mt-4 text-xl font-bold text-green-600">
+
+₹ <%= item.product.price %>
+
+</div>
+
+
+
+
+
+
+
+<!-- Quantity -->
+
+<div class="flex items-center gap-4 mt-5">
+
+
+
+
+
+<form
+
+action="/cart/update/<%= item.id %>"
+
+method="POST"
+
+>
+
+<input
+
+type="hidden"
+
+name="action"
+
+value="decrease"
+
+/>
+
+
+<button
+
+class="w-10 h-10 bg-gray-900 text-white rounded-full text-xl hover:bg-gray-700 transition"
+
+>
+
+−
+
+</button>
+
+
+</form>
+
+
+
+
+
+<div class="px-5 py-2 bg-gray-100 rounded-xl font-bold text-lg">
+
+<%= item.quantity %>
+
+</div>
+
+
+
+
+
+<form
+
+action="/cart/update/<%= item.id %>"
+
+method="POST"
+
+>
+
+<input
+
+type="hidden"
+
+name="action"
+
+value="increase"
+
+/>
+
+
+<button
+
+class="w-10 h-10 bg-green-600 text-white rounded-full text-xl hover:bg-green-700 transition"
+
+>
+
++
+
+</button>
+
+
+</form>
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+<div class="flex flex-col justify-between items-end">
+
+
+
+<div class="text-xl font-bold text-gray-800">
+
+₹ <%= item.product.price * item.quantity %>
+
+</div>
+
+
+
+
+
+<form
+
+action="/cart/remove/<%= item.id %>"
+
+method="POST"
+
+>
+
+
+<button
+
+class="mt-6 bg-red-600 text-white px-5 py-2 rounded-xl hover:bg-red-700 transition"
+
+>
+
+Remove
+
+</button>
+
+
+</form>
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+<% }) %>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Checkout Summary -->
+
+<div>
+
+
+<div class="bg-white rounded-3xl shadow-xl p-8 sticky top-5">
+
+
+<h2 class="text-3xl font-bold mb-8">
+
+Order Summary
+
+</h2>
+
+
+
+
+<div class="flex justify-between text-gray-600 mb-4">
+
+
+<span>
+
+Items
+
+</span>
+
+
+<span>
+
+<%= cart.length %>
+
+</span>
+
+
+</div>
+
+
+
+
+
+<div class="border-t pt-5 flex justify-between text-2xl font-black">
+
+
+<span>
+
+Total
+
+</span>
+
+
+<span class="text-green-600">
+
+₹ <%= total %>
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+<button
+
+class="w-full mt-8 bg-gradient-to-r from-green-600 to-emerald-700 text-white py-4 rounded-2xl text-lg font-bold hover:scale-105 transition"
+
+>
+
+Proceed To Checkout
+
+</button>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+<% } %>
+
+
+
+
+</div>
+
+
+</body>
+
+</html>

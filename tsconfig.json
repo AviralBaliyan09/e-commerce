@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+
+    "target": "ES2022",
+
+    "module": "CommonJS",
+
+    "rootDir": "./",
+
+    "outDir": "./dist",
+
+    "strict": true,
+
+    "esModuleInterop": true,
+
+    "skipLibCheck": true,
+
+    "forceConsistentCasingInFileNames": true,
+
+    "noImplicitAny": true,
+
+    "noUnusedLocals": true,
+
+    "noUnusedParameters": true,
+
+    "experimentalDecorators": true,
+
+    "emitDecoratorMetadata": true
+
+  },
+
+  "include": [
+    "**/*.ts",
+    "**/*.d.ts"
+  ],
+
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
