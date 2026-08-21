@@ -10,6 +10,19 @@ import isAdmin from "../middleware/adminMiddleware";
 
 const router = express.Router();
 
+// API - Customer + Admin can get all products
+
+router.get(
+    "/api/products",
+    isAuthenticated,
+    productController.getProductsApi
+);
+
+router.get(
+    "/api/products/:id",
+    isAuthenticated,
+    productController.getProductByIdApi
+);
 
 // Customer + Admin can view products
 

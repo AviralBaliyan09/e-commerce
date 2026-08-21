@@ -7,6 +7,8 @@ import {
 
 import { Product } from "./Product";
 import { Cart } from "./Cart";
+import { Order } from "./Order";
+import { Wishlist } from "./Wishlist";
 
 @Entity("users")
 export class User {
@@ -47,5 +49,17 @@ export class User {
     cart=>cart.user
     )
     carts!:Cart[];
+
+    @OneToMany(
+    () => Order,
+    order => order.user
+    )
+    orders!: Order[];
+
+    @OneToMany(
+    () => Wishlist,
+    wishlist => wishlist.user
+    )
+    wishlists!: Wishlist[];
 
 }

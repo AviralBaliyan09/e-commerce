@@ -11,21 +11,25 @@ const isAdmin = (
     next: NextFunction
 ): void => {
 
+    if (!req.session.user) {
 
-    if(
-        !req.session.user ||
-        req.session.user.role !== "admin"
-    ){
+        res.status(401).json({
+            message: "Not authenticated",
+        });
 
-        res.send("Access Denied");
         return;
-
     }
 
+    if (req.session.user.role !== "admin") {
+
+        res.status(403).json({
+            message: "Admin access required",
+        });
+
+        return;
+    }
 
     next();
-
 };
-
 
 export default isAdmin;

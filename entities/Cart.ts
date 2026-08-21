@@ -2,47 +2,46 @@ import {
     Entity,
     PrimaryGeneratedColumn,
     Column,
-    ManyToOne
+    ManyToOne,
+    JoinColumn,
 } from "typeorm";
 
 import { User } from "./User";
 import { Product } from "./Product";
 
 
-@Entity()
+@Entity("cart")
 export class Cart {
 
-
     @PrimaryGeneratedColumn()
-    id!:number;
+    id!: number;
 
 
     @ManyToOne(
-        ()=>User,
-        user=>user.carts,
+        () => User,
+        user => user.carts,
         {
-            onDelete:"CASCADE"
+            onDelete: "CASCADE",
         }
     )
-    user!:User;
-
+    @JoinColumn()
+    user!: User;
 
 
     @ManyToOne(
-        ()=>Product,
+        () => Product,
         {
-            eager:true,
-            onDelete:"CASCADE"
+            eager: true,
+            onDelete: "CASCADE",
         }
     )
-    product!:Product;
-
+    @JoinColumn()
+    product!: Product;
 
 
     @Column({
-        default:1
+        default: 1,
     })
-    quantity!:number;
-
+    quantity!: number;
 
 }

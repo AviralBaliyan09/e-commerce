@@ -221,7 +221,139 @@ const registerUser = async (
 
 
 
+const registerUserApi = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
 
+    try {
+
+        const {
+            name,
+            email,
+            password,
+            confirmPassword,
+        }: RegisterBody = req.body;
+
+
+        // ============================
+        // Basic Validation
+        // ============================
+
+        if (
+            !name ||
+            !email ||
+            !password ||
+            !confirmPassword
+        ) {
+
+            res.status(400).json({
+                message: "All fields are required",
+            });
+
+            return;
+
+        }
+
+
+        // ============================
+        // Password Match
+        // ============================
+
+        if (password !== confirmPassword) {
+
+            res.status(400).json({
+                message: "Passwords do not match",
+            });
+
+            return;
+
+        }
+
+
+        // ============================
+        // Existing User
+        // ============================
+
+        const existingUser =
+            await userRepository.findUserByEmail(
+                email
+            );
+
+
+        if (existingUser) {
+
+            res.status(409).json({
+                message: "Email already exists",
+            });
+
+            return;
+
+        }
+
+
+        // ============================
+        // Hash Password
+        // ============================
+
+        const hashedPassword =
+            await argon2.hash(
+                password,
+                {
+                    type: argon2.argon2id,
+                }
+            );
+
+
+        // ============================
+        // Create User
+        // ============================
+
+        const newUser =
+            await userRepository.createUser(
+                name,
+                email,
+                hashedPassword
+            );
+
+
+        // ============================
+        // Response
+        // ============================
+
+        res.status(201).json({
+
+            message:
+                "Registration successful",
+
+            user: {
+                id: newUser.id,
+                name: newUser.name,
+                email: newUser.email,
+                role: newUser.role,
+            },
+
+        });
+
+    }
+    catch (err: unknown) {
+
+        console.error(
+            "Registration API error:",
+            err
+        );
+
+
+        res.status(500).json({
+
+            message:
+                "Registration failed",
+
+        });
+
+    }
+
+};
 
 
 
@@ -438,7 +570,32 @@ const logoutUser = (
 
 
 
+// Get Current Logged In User
 
+const getCurrentUser = (
+    req: Request,
+    res: Response
+): void => {
+
+    // User logged in nahi hai
+    if (!req.session.user) {
+
+        res.status(401).json({
+            message: "Not authenticated"
+        });
+
+        return;
+    }
+
+
+    // User logged in hai
+    res.status(200).json({
+
+        user: req.session.user
+
+    });
+
+};
 
 
 
@@ -449,11 +606,15 @@ export default {
 
     registerUser,
 
+    registerUserApi,
+
     showLogin,
 
     loginUser,
 
-    logoutUser
+    logoutUser,
+
+    getCurrentUser
 
 
 };

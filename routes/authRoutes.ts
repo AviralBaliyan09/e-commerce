@@ -12,6 +12,11 @@ router.post(
     authController.registerUser
 );
 
+router.post(
+    "/api/auth/register",
+    authController.registerUserApi
+);
+
 router.get(
     "/login",
     authController.showLogin

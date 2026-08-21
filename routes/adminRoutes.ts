@@ -1,62 +1,140 @@
 import express from "express";
 
 import adminController from "../controllers/adminController";
+import productController from "../controllers/productController";
 
 import isAdmin from "../middleware/adminMiddleware";
-import productController from "../controllers/productController";
+import isAuthenticated from "../middleware/authMiddleware";
+
+import upload from "../config/multer";
+
 
 const router = express.Router();
 
 
+// ==================================================
+// ADMIN DASHBOARD
+// ==================================================
 
 router.get(
     "/admin",
+    isAuthenticated,
     isAdmin,
     adminController.dashboard
 );
 
-// Show Add Product Page
+
+// ==================================================
+// ADMIN PRODUCTS API
+// ==================================================
+
+
+// Get All Products
+
 router.get(
-    "/add-Product",
+    "/api/admin/products",
+    isAuthenticated,
     isAdmin,
-    productController.showAddProduct
+    productController.getAdminProductsApi
+);
+
+
+// Get Single Product
+
+router.get(
+    "/api/admin/products/:id",
+    isAuthenticated,
+    isAdmin,
+    productController.getProductByIdApi
 );
 
 
 // Add Product
+
 router.post(
-    "/add-Product",
+    "/api/admin/products",
+    isAuthenticated,
     isAdmin,
-    productController.addProduct
+    upload.single("image"),
+    productController.addProductApi
 );
+
+
+// Update Product
+
+router.put(
+    "/api/admin/products/:id",
+    isAuthenticated,
+    isAdmin,
+    productController.updateProductApi
+);
+
+
+// Delete Product
+
+router.delete(
+    "/api/admin/products/:id",
+    isAuthenticated,
+    isAdmin,
+    productController.deleteProductApi
+);
+
+
+// ==================================================
+// ADMIN USERS API
+// ==================================================
+
+
+// Get All Users
 
 router.get(
-    "/admin/users",
+    "/api/admin/users",
+    isAuthenticated,
     isAdmin,
-    adminController.showUsers
+    adminController.getAdminUsersApi
 );
 
-// View Products
+
+// Update User Role
+
+router.put(
+    "/api/admin/users/:id/role",
+    isAuthenticated,
+    isAdmin,
+    adminController.updateRoleApi
+);
+
+
+// Delete User
+
+router.delete(
+    "/api/admin/users/:id",
+    isAuthenticated,
+    isAdmin,
+    adminController.deleteUserApi
+);
+
+
+// ==================================================
+// ADMIN ORDERS
+// ==================================================
+
 router.get(
-    "/products",
+    "/api/admin/orders",
+    isAuthenticated,
     isAdmin,
-    productController.showProducts
-);
-
-router.post(
-    "/admin/users/:id/role",
-    isAdmin,
-    adminController.updateRole
+    adminController.getAdminOrdersApi
 );
 
 
-
-router.post(
-    "/admin/users/:id/delete",
+router.put(
+    "/api/admin/orders/:id/status",
+    isAuthenticated,
     isAdmin,
-    adminController.deleteUser
+    adminController.updateOrderStatusApi
 );
-
-
+// ==================================================
+// EXPORT
+// ==================================================
 
 export default router;

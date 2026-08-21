@@ -10,124 +10,147 @@ import productRoutes from "./routes/productRoutes";
 import authRoutes from "./routes/authRoutes";
 import adminRoutes from "./routes/adminRoutes";
 import cartRoutes from "./routes/cartRoutes";
+import apiAuthRoutes from "./routes/apiAuthRoutes";
+import orderRoutes from "./routes/orderRoutes";
+import wishlistRoutes from "./routes/wishlistRoutes";
+import paymentRoutes from "./routes/paymentRoutes";
 
 dotenv.config();
-
 
 const app: express.Application = express();
 
 
+// ==================================================
+// PATHS
+// ==================================================
 
-// =====================
-// View Engine
-// =====================
+const publicDirectory =
+    path.join(
+        process.cwd(),
+        "public"
+    );
+
+const imagesDirectory =
+    path.join(
+        publicDirectory,
+        "images"
+    );
+
+
+// ==================================================
+// VIEW ENGINE
+// ==================================================
 
 app.set(
     "view engine",
     "ejs"
 );
 
-
 app.set(
     "views",
-    path.join(__dirname, "../views")
-);
-
-
-
-
-// =====================
-// Static Files
-// =====================
-
-app.use(
-    express.static(
-        path.join(__dirname, "../public")
+    path.join(
+        process.cwd(),
+        "views"
     )
 );
 
 
+// ==================================================
+// STATIC FILES
+// ==================================================
+
+// Everything inside public is available from "/"
+
+app.use(
+    express.static(
+        publicDirectory
+    )
+);
 
 
-// =====================
-// Body Parser
-// =====================
+// Explicit image route
+// public/images/example.jpg
+// becomes
+// http://localhost:3000/images/example.jpg
+
+app.use(
+    "/images",
+    express.static(
+        imagesDirectory
+    )
+);
+
+
+// ==================================================
+// BODY PARSER
+// ==================================================
 
 app.use(
     express.urlencoded({
-        extended:true
+        extended: true,
     })
 );
-
 
 app.use(
     express.json()
 );
 
 
-
-
-// =====================
-// Session
-// =====================
+// ==================================================
+// SESSION
+// ==================================================
 
 app.use(
     session({
 
         secret:
-            process.env.SESSION_SECRET || "secret-key",
+            process.env.SESSION_SECRET ||
+            "secret-key",
 
-        resave:false,
+        resave: false,
 
-        saveUninitialized:false,
+        saveUninitialized: false,
 
-        cookie:{
+        cookie: {
 
             maxAge:
-                1000 * 60 * 60 * 24,
+                1000 *
+                60 *
+                60 *
+                24,
 
-            httpOnly:true
+            httpOnly: true,
 
-        }
+        },
 
     })
 );
 
 
-
-
-
-// =====================
-// Flash Messages
-// =====================
+// ==================================================
+// FLASH
+// ==================================================
 
 app.use(
     flash()
 );
 
 
-
 app.use(
     (
-        req:express.Request,
-        res:express.Response,
-        next:express.NextFunction
-
-    )=>{
-
+        req: express.Request,
+        res: express.Response,
+        next: express.NextFunction
+    ) => {
 
         res.locals.success =
             req.flash("success");
 
-
         res.locals.error =
             req.flash("error");
 
-
         res.locals.info =
             req.flash("info");
-
-
 
         next();
 
@@ -135,111 +158,126 @@ app.use(
 );
 
 
+// ==================================================
+// API AUTH
+// ==================================================
+
+app.use(
+    "/api/auth",
+    apiAuthRoutes
+);
 
 
-
-// =====================
-// Routes
-// =====================
-
+// ==================================================
+// ROUTES
+// ==================================================
 
 app.use(
     "/",
     authRoutes
 );
 
-
 app.use(
     "/",
     productRoutes
 );
 
-app.use("/", cartRoutes);
+app.use(
+    "/",
+    cartRoutes
+);
+
+app.use(
+    "/",
+    orderRoutes
+);
 
 app.use(
     "/",
     adminRoutes
 );
 
+app.use(wishlistRoutes);
 
-
-// Home Route
+app.use(
+    paymentRoutes
+);
+// ==================================================
+// HOME
+// ==================================================
 
 app.get(
     "/",
     (
-        _req:express.Request,
-        res:express.Response
+        _req: express.Request,
+        res: express.Response
+    ) => {
 
-    )=>{
-
-
-        res.render("home");
-
+        res.render(
+            "home"
+        );
 
     }
 );
 
 
+// ==================================================
+// SERVER
+// ==================================================
 
-
-
-
-
-// =====================
-// Server
-// =====================
-
-
-const PORT:number =
-    Number(process.env.PORT) || 3000;
-
-
-
-
+const PORT =
+    Number(
+        process.env.PORT
+    ) || 3000;
 
 
 AppDataSource.initialize()
 
-.then(()=>{
+    .then(() => {
+
+        console.log(
+            "✅ TypeORM Connected Successfully"
+        );
+
+        console.log(
+            "📁 Public:",
+            publicDirectory
+        );
+
+        console.log(
+            "🖼️ Images:",
+            imagesDirectory
+        );
+
+        console.log(
+            "🖼️ Image URL:",
+            `http://localhost:${PORT}/images/<filename>`
+        );
 
 
-    console.log(
-        "✅ TypeORM Connected Successfully"
-    );
+        app.listen(
+            PORT,
+            () => {
 
+                console.log(
+                    `🚀 Server Running at http://localhost:${PORT}`
+                );
 
+            }
+        );
 
-    app.listen(
-        PORT,
-        ()=>{
+    })
 
+    .catch(
+        (err: Error) => {
 
             console.log(
-                `🚀 Server Running at http://localhost:${PORT}`
+                "❌ Database Connection Failed"
             );
 
+            console.log(
+                err.message
+            );
 
         }
     );
-
-
-})
-
-
-.catch(
-    (err:Error)=>{
-
-
-        console.log(
-            "❌ Database Connection Failed"
-        );
-
-
-        console.log(
-            err.message
-        );
-
-
-    }
-);

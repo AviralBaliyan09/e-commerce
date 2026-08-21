@@ -11,8 +11,16 @@ interface MulterRequest extends Request {
 }
 
 
+// ==================================================
+// CATEGORY
+// ==================================================
 
-// Show Products
+const DEFAULT_CATEGORY = "Electronics";
+
+
+// ==================================================
+// SHOW PRODUCTS
+// ==================================================
 
 const showProducts = async (
     req: Request,
@@ -21,26 +29,25 @@ const showProducts = async (
 
     try {
 
-
         const products =
             await productRepository.findAllProducts();
-
 
 
         res.render(
             "products",
             {
                 products,
-                user: req.session.user
+                user: req.session.user,
             }
         );
 
-
     }
-    catch(err){
+    catch (error) {
 
-
-        console.log(err);
+        console.error(
+            "Show products error:",
+            error
+        );
 
 
         req.flash(
@@ -51,69 +58,221 @@ const showProducts = async (
 
         res.redirect("/");
 
+    }
+
+};
+
+
+// ==================================================
+// API - GET ALL PRODUCTS
+// ==================================================
+
+const getProductsApi = async (
+    _req: Request,
+    res: Response
+): Promise<void> => {
+
+    try {
+
+        const products =
+            await productRepository.findAllProducts();
+
+
+        const safeProducts =
+            products.map((product) => ({
+
+                id: product.id,
+
+                name: product.name,
+
+                price: product.price,
+
+                description:
+                    product.description,
+
+                stock:
+                    product.stock,
+
+                image_url:
+                    product.image_url,
+
+                category:
+                    product.category ||
+                    DEFAULT_CATEGORY,
+
+            }));
+
+
+        res.json(safeProducts);
+
+    }
+    catch (error) {
+
+        console.error(
+            "Get products API error:",
+            error
+        );
+
+
+        res.status(500).json({
+
+            message:
+                "Error fetching products",
+
+        });
 
     }
 
 };
 
 
+// ==================================================
+// API - GET SINGLE PRODUCT
+// ==================================================
+
+const getProductByIdApi = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+
+    try {
+
+        const id =
+            Number(req.params.id);
 
 
+        if (Number.isNaN(id)) {
 
-// Show Add Product
+            res.status(400).json({
+
+                message:
+                    "Invalid product ID",
+
+            });
+
+            return;
+
+        }
+
+
+        const product =
+            await productRepository.findProductById(
+                id
+            );
+
+
+        if (!product) {
+
+            res.status(404).json({
+
+                message:
+                    "Product not found",
+
+            });
+
+            return;
+
+        }
+
+
+        const safeProduct = {
+
+            id: product.id,
+
+            name: product.name,
+
+            price: product.price,
+
+            description:
+                product.description,
+
+            stock:
+                product.stock,
+
+            image_url:
+                product.image_url,
+
+            category:
+                product.category ||
+                DEFAULT_CATEGORY,
+
+        };
+
+
+        res.json(safeProduct);
+
+    }
+    catch (error) {
+
+        console.error(
+            "Get product API error:",
+            error
+        );
+
+
+        res.status(500).json({
+
+            message:
+                "Error fetching product",
+
+        });
+
+    }
+
+};
+
+
+// ==================================================
+// SHOW ADD PRODUCT
+// ==================================================
 
 const showAddProduct = (
     _req: Request,
     res: Response
 ): void => {
 
-
     res.render(
         "addProduct"
     );
 
-
 };
 
 
-
-
-
-
-// Add Product
+// ==================================================
+// ADD PRODUCT
+// ==================================================
 
 const addProduct = async (
     req: MulterRequest,
     res: Response
 ): Promise<void> => {
 
-
-    try{
-
+    try {
 
         const {
 
             name,
+
             price,
+
             description,
-            stock
+
+            stock,
+
+            category,
 
         } = req.body;
-
 
 
         const image_url =
             req.file?.filename ?? null;
 
 
-
         const userId =
             req.session.user?.id;
 
 
-
-        if(!userId){
-
+        if (!userId) {
 
             req.flash(
                 "error",
@@ -128,16 +287,13 @@ const addProduct = async (
         }
 
 
-
         const user =
             await userRepository.findUserById(
                 userId
             );
 
 
-
-        if(!user){
-
+        if (!user) {
 
             req.flash(
                 "error",
@@ -152,24 +308,25 @@ const addProduct = async (
         }
 
 
-
-
         await productRepository.createProduct({
 
             name,
 
-            price,
+            price: Number(price),
 
             description,
 
-            stock,
+            stock: Number(stock),
+
+            category:
+                category ||
+                DEFAULT_CATEGORY,
 
             image_url,
 
-            user
+            user,
 
         });
-
 
 
         req.flash(
@@ -178,17 +335,15 @@ const addProduct = async (
         );
 
 
-
         res.redirect("/products");
 
-
-
     }
-    catch(err){
+    catch (error) {
 
-
-        console.log(err);
-
+        console.error(
+            "Add product error:",
+            error
+        );
 
 
         req.flash(
@@ -197,43 +352,35 @@ const addProduct = async (
         );
 
 
-
         res.redirect("/add-product");
-
 
     }
 
 };
 
 
-
-
-
-
-
-// Show Edit Product
+// ==================================================
+// SHOW EDIT PRODUCT
+// ==================================================
 
 const showEditProduct = async (
     req: Request,
     res: Response
 ): Promise<void> => {
 
-
-    try{
-
+    try {
 
         const id =
             Number(req.params.id);
 
 
-
         const product =
-            await productRepository.findProductById(id);
+            await productRepository.findProductById(
+                id
+            );
 
 
-
-        if(!product){
-
+        if (!product) {
 
             req.flash(
                 "error",
@@ -248,12 +395,10 @@ const showEditProduct = async (
         }
 
 
-
-
-        if(
-            product.user.id !== req.session.user?.id
-        ){
-
+        if (
+            product.user.id !==
+            req.session.user?.id
+        ) {
 
             req.flash(
                 "error",
@@ -268,21 +413,20 @@ const showEditProduct = async (
         }
 
 
-
         res.render(
             "editProduct",
             {
-                product
+                product,
             }
         );
 
-
-
     }
-    catch(err){
+    catch (error) {
 
-
-        console.log(err);
+        console.error(
+            "Show edit product error:",
+            error
+        );
 
 
         req.flash(
@@ -293,43 +437,37 @@ const showEditProduct = async (
 
         res.redirect("/products");
 
-
     }
 
 };
 
 
-
-
-
-
-
-// Update Product
+// ==================================================
+// UPDATE PRODUCT
+// ==================================================
 
 const updateProduct = async (
     req: Request,
     res: Response
 ): Promise<void> => {
 
-
-    try{
-
+    try {
 
         const id =
             Number(req.params.id);
 
 
-
         const product =
-            await productRepository.findProductById(id);
+            await productRepository.findProductById(
+                id
+            );
 
 
-
-        if(
+        if (
             !product ||
-            product.user.id !== req.session.user?.id
-        ){
-
+            product.user.id !==
+            req.session.user?.id
+        ) {
 
             req.flash(
                 "error",
@@ -344,8 +482,6 @@ const updateProduct = async (
         }
 
 
-
-
         const {
 
             name,
@@ -354,11 +490,11 @@ const updateProduct = async (
 
             description,
 
-            stock
+            stock,
+
+            category,
 
         } = req.body;
-
-
 
 
         await productRepository.updateProduct(
@@ -366,14 +502,22 @@ const updateProduct = async (
             id,
 
             {
+
                 name,
-                price,
+
+                price: Number(price),
+
                 description,
-                stock
+
+                stock: Number(stock),
+
+                category:
+                    category ||
+                    DEFAULT_CATEGORY,
+
             }
 
         );
-
 
 
         req.flash(
@@ -382,17 +526,15 @@ const updateProduct = async (
         );
 
 
-
         res.redirect("/products");
 
-
-
     }
-    catch(err){
+    catch (error) {
 
-
-        console.log(err);
-
+        console.error(
+            "Update product error:",
+            error
+        );
 
 
         req.flash(
@@ -401,47 +543,39 @@ const updateProduct = async (
         );
 
 
-
         res.redirect("/products");
-
 
     }
 
 };
 
 
-
-
-
-
-
-// Delete Product
+// ==================================================
+// DELETE PRODUCT
+// ==================================================
 
 const deleteProduct = async (
     req: Request,
     res: Response
 ): Promise<void> => {
 
-
-    try{
-
+    try {
 
         const id =
             Number(req.params.id);
 
 
-
         const product =
-            await productRepository.findProductById(id);
+            await productRepository.findProductById(
+                id
+            );
 
 
-
-
-        if(
+        if (
             !product ||
-            product.user.id !== req.session.user?.id
-        ){
-
+            product.user.id !==
+            req.session.user?.id
+        ) {
 
             req.flash(
                 "error",
@@ -456,12 +590,9 @@ const deleteProduct = async (
         }
 
 
-
-
-
-        await productRepository.deleteProduct(id);
-
-
+        await productRepository.deleteProduct(
+            id
+        );
 
 
         req.flash(
@@ -470,18 +601,15 @@ const deleteProduct = async (
         );
 
 
-
-
         res.redirect("/products");
 
-
-
     }
-    catch(err){
+    catch (error) {
 
-
-        console.log(err);
-
+        console.error(
+            "Delete product error:",
+            error
+        );
 
 
         req.flash(
@@ -490,22 +618,559 @@ const deleteProduct = async (
         );
 
 
-
         res.redirect("/products");
-
 
     }
 
 };
 
 
+// ==================================================
+// ADMIN API - GET PRODUCTS
+// ==================================================
+
+const getAdminProductsApi = async (
+    _req: Request,
+    res: Response
+): Promise<void> => {
+
+    try {
+
+        const products =
+            await productRepository.findAllProducts();
 
 
+        const safeProducts =
+            products.map((product) => ({
 
+                id: product.id,
+
+                name: product.name,
+
+                price: product.price,
+
+                description:
+                    product.description,
+
+                stock:
+                    product.stock,
+
+                image_url:
+                    product.image_url,
+
+                category:
+                    product.category ||
+                    DEFAULT_CATEGORY,
+
+                user: product.user
+                    ? {
+
+                        id:
+                            product.user.id,
+
+                        name:
+                            product.user.name,
+
+                        email:
+                            product.user.email,
+
+                    }
+                    : null,
+
+            }));
+
+
+        res.json(safeProducts);
+
+    }
+    catch (error) {
+
+        console.error(
+            "Get admin products API error:",
+            error
+        );
+
+
+        res.status(500).json({
+
+            message:
+                "Failed to fetch admin products",
+
+        });
+
+    }
+
+};
+
+
+// ==================================================
+// ADMIN API - ADD PRODUCT
+// ==================================================
+
+const addProductApi = async (
+    req: MulterRequest,
+    res: Response
+): Promise<void> => {
+
+    try {
+
+        const {
+
+            name,
+
+            price,
+
+            description,
+
+            stock,
+
+            category,
+
+        } = req.body;
+
+
+        // ============================
+        // Check Login
+        // ============================
+
+        const userId =
+            req.session.user?.id;
+
+
+        if (!userId) {
+
+            res.status(401).json({
+
+                message:
+                    "Please login first",
+
+            });
+
+            return;
+
+        }
+
+
+        // ============================
+        // Validate Fields
+        // ============================
+
+        if (
+            !name ||
+            price === undefined ||
+            price === "" ||
+            !description ||
+            stock === undefined ||
+            stock === ""
+        ) {
+
+            res.status(400).json({
+
+                message:
+                    "All fields are required",
+
+            });
+
+            return;
+
+        }
+
+
+        // ============================
+        // Validate Numbers
+        // ============================
+
+        const numericPrice =
+            Number(price);
+
+        const numericStock =
+            Number(stock);
+
+
+        if (
+            Number.isNaN(numericPrice) ||
+            Number.isNaN(numericStock)
+        ) {
+
+            res.status(400).json({
+
+                message:
+                    "Price and stock must be valid numbers",
+
+            });
+
+            return;
+
+        }
+
+
+        // ============================
+        // Find User
+        // ============================
+
+        const user =
+            await userRepository.findUserById(
+                userId
+            );
+
+
+        if (!user) {
+
+            res.status(404).json({
+
+                message:
+                    "User not found",
+
+            });
+
+            return;
+
+        }
+
+
+        // ============================
+        // Create Product
+        // ============================
+
+        const product =
+            await productRepository.createProduct({
+
+                name,
+
+                price:
+                    numericPrice,
+
+                description,
+
+                stock:
+                    numericStock,
+
+                category:
+                    category ||
+                    DEFAULT_CATEGORY,
+
+                image_url:
+                    req.file?.filename ??
+                    null,
+
+                user,
+
+            });
+
+
+        // ============================
+        // Response
+        // ============================
+
+        res.status(201).json({
+
+            message:
+                "Product created successfully",
+
+            product: {
+
+                id:
+                    product.id,
+
+                name:
+                    product.name,
+
+                price:
+                    product.price,
+
+                description:
+                    product.description,
+
+                stock:
+                    product.stock,
+
+                image_url:
+                    product.image_url,
+
+                category:
+                    product.category,
+
+            },
+
+        });
+
+    }
+    catch (error: unknown) {
+
+        console.error(
+            "Add product API error:",
+            error
+        );
+
+
+        res.status(500).json({
+
+            message:
+                "Failed to create product",
+
+        });
+
+    }
+
+};
+
+
+// ==================================================
+// ADMIN API - UPDATE PRODUCT
+// ==================================================
+
+const updateProductApi = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+
+    try {
+
+        const id =
+            Number(req.params.id);
+
+
+        if (Number.isNaN(id)) {
+
+            res.status(400).json({
+
+                message:
+                    "Invalid product ID",
+
+            });
+
+            return;
+
+        }
+
+
+        const product =
+            await productRepository.findProductById(
+                id
+            );
+
+
+        if (!product) {
+
+            res.status(404).json({
+
+                message:
+                    "Product not found",
+
+            });
+
+            return;
+
+        }
+
+
+        const {
+
+            name,
+
+            price,
+
+            description,
+
+            stock,
+
+            category,
+
+        } = req.body;
+
+
+        if (
+            !name ||
+            price === undefined ||
+            description === undefined ||
+            stock === undefined
+        ) {
+
+            res.status(400).json({
+
+                message:
+                    "All fields are required",
+
+            });
+
+            return;
+
+        }
+
+
+        const numericPrice =
+            Number(price);
+
+        const numericStock =
+            Number(stock);
+
+
+        if (
+            Number.isNaN(numericPrice) ||
+            Number.isNaN(numericStock)
+        ) {
+
+            res.status(400).json({
+
+                message:
+                    "Price and stock must be valid numbers",
+
+            });
+
+            return;
+
+        }
+
+
+        const updatedProduct =
+            await productRepository.updateProduct(
+
+                id,
+
+                {
+
+                    name,
+
+                    price:
+                        numericPrice,
+
+                    description,
+
+                    stock:
+                        numericStock,
+
+                    category:
+                        category ||
+                        DEFAULT_CATEGORY,
+
+                }
+
+            );
+
+
+        res.json({
+
+            message:
+                "Product updated successfully",
+
+            product: updatedProduct,
+
+        });
+
+    }
+    catch (error) {
+
+        console.error(
+            "Update product API error:",
+            error
+        );
+
+
+        res.status(500).json({
+
+            message:
+                "Failed to update product",
+
+        });
+
+    }
+
+};
+
+
+// ==================================================
+// ADMIN API - DELETE PRODUCT
+// ==================================================
+
+const deleteProductApi = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+
+    try {
+
+        const id =
+            Number(req.params.id);
+
+
+        if (Number.isNaN(id)) {
+
+            res.status(400).json({
+
+                message:
+                    "Invalid product ID",
+
+            });
+
+            return;
+
+        }
+
+
+        const product =
+            await productRepository.findProductById(
+                id
+            );
+
+
+        if (!product) {
+
+            res.status(404).json({
+
+                message:
+                    "Product not found",
+
+            });
+
+            return;
+
+        }
+
+
+        await productRepository.deleteProduct(
+            id
+        );
+
+
+        res.json({
+
+            message:
+                "Product deleted successfully",
+
+        });
+
+    }
+    catch (error) {
+
+        console.error(
+            "Delete product API error:",
+            error
+        );
+
+
+        res.status(500).json({
+
+            message:
+                "Failed to delete product",
+
+        });
+
+    }
+
+};
+
+
+// ==================================================
+// EXPORT
+// ==================================================
 
 export default {
 
     showProducts,
+
+    getProductsApi,
+
+    getProductByIdApi,
 
     showAddProduct,
 
@@ -515,6 +1180,14 @@ export default {
 
     updateProduct,
 
-    deleteProduct
+    deleteProduct,
+
+    getAdminProductsApi,
+
+    addProductApi,
+
+    updateProductApi,
+
+    deleteProductApi,
 
 };

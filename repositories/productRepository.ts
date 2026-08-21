@@ -2,108 +2,144 @@ import { AppDataSource } from "../db/data-source";
 import { Product } from "../entities/Product";
 
 
+// ==================================================
+// REPOSITORY
+// ==================================================
+
 const productRepository =
     AppDataSource.getRepository(Product);
 
 
-
-// Create Product
+// ==================================================
+// CREATE PRODUCT
+// ==================================================
 
 const createProduct = async (
     productData: Partial<Product>
 ): Promise<Product> => {
 
-
     const product =
-        productRepository.create(productData);
+        productRepository.create(
+            productData
+        );
 
-
-    return await productRepository.save(product);
+    return await productRepository.save(
+        product
+    );
 
 };
 
 
-
-
-// Get ALL Products
+// ==================================================
+// GET ALL PRODUCTS
+// ==================================================
 
 const findAllProducts = async (): Promise<Product[]> => {
 
+    return await productRepository.find({
+
+        relations: {
+            user: true,
+        },
+
+        order: {
+            id: "DESC",
+        },
+
+    });
+
+};
+
+
+// ==================================================
+// GET PRODUCTS BY CATEGORY
+// ==================================================
+
+const findProductsByCategory = async (
+    category: string
+): Promise<Product[]> => {
 
     return await productRepository.find({
 
-        relations:{
-            user:true
+        where: {
+            category,
         },
 
-        order:{
-            id:"DESC"
-        }
+        relations: {
+            user: true,
+        },
+
+        order: {
+            id: "DESC",
+        },
 
     });
 
 };
 
 
-
-
-// Find Product By ID
+// ==================================================
+// FIND PRODUCT BY ID
+// ==================================================
 
 const findProductById = async (
-    id:number
-):Promise<Product | null>=>{
-
+    id: number
+): Promise<Product | null> => {
 
     return await productRepository.findOne({
 
-        where:{
-            id
+        where: {
+            id,
         },
 
-        relations:{
-            user:true
-        }
+        relations: {
+            user: true,
+        },
 
     });
 
 };
 
 
-
-
-// Update Product
+// ==================================================
+// UPDATE PRODUCT
+// ==================================================
 
 const updateProduct = async (
-    id:number,
-    productData:Partial<Product>
-):Promise<Product | null>=>{
-
+    id: number,
+    productData: Partial<Product>
+): Promise<Product | null> => {
 
     await productRepository.update(
         id,
         productData
     );
 
-
-    return await findProductById(id);
+    return await findProductById(
+        id
+    );
 
 };
 
 
-
-
-// Delete Product
+// ==================================================
+// DELETE PRODUCT
+// ==================================================
 
 const deleteProduct = async (
-    id:number
-):Promise<void>=>{
+    id: number
+): Promise<void> => {
 
-
-    await productRepository.delete(id);
+    await productRepository.delete(
+        id
+    );
 
 };
 
 
+// ==================================================
+// EXPORT
+// ==================================================
 
 export default {
 
@@ -111,10 +147,12 @@ export default {
 
     findAllProducts,
 
+    findProductsByCategory,
+
     findProductById,
 
     updateProduct,
 
-    deleteProduct
+    deleteProduct,
 
 };

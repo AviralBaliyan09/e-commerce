@@ -2,15 +2,16 @@ import {
     Entity,
     PrimaryGeneratedColumn,
     Column,
-    ManyToOne
+    ManyToOne,
+    OneToMany,
 } from "typeorm";
 
 import { User } from "./User";
+import { Wishlist } from "./Wishlist";
 
 
 @Entity("products")
 export class Product {
-
 
     @PrimaryGeneratedColumn()
     id!: number;
@@ -33,20 +34,45 @@ export class Product {
 
 
     @Column({
-        type:"varchar",
-        nullable:true
+        type: "varchar",
+        nullable: true,
     })
     image_url!: string | null;
 
 
+    // ============================
+    // Category
+    // ============================
+
+    @Column({
+        type: "varchar",
+        default: "Electronics",
+    })
+    category!: string;
+
+
+    // ============================
+    // Product Owner
+    // ============================
 
     @ManyToOne(
-        ()=>User,
-        user=>user.products,
+        () => User,
+        user => user.products,
         {
-            onDelete:"CASCADE"
+            onDelete: "CASCADE",
         }
     )
     user!: User;
+
+
+    // ============================
+    // Wishlist
+    // ============================
+
+    @OneToMany(
+        () => Wishlist,
+        wishlist => wishlist.product
+    )
+    wishlists!: Wishlist[];
 
 }
